@@ -629,8 +629,6 @@
           </div>
         </div>
       </section>
-
-      <!-- NODO 02: DESCRIPCIÓN DEL VIDEOJUEGO Y MEJORAS -->
       <section id="descripcion" class="stage-node" aria-labelledby="title-descripcion">
         <div class="stage-marker" aria-hidden="true">02</div>
         <div class="panel">
@@ -691,7 +689,6 @@
         </div>
       </section>
 
-      <!-- NODO 03: GALERÍA DE CAPTURAS -->
       <section id="galeria" class="stage-node" aria-labelledby="title-galeria">
         <div class="stage-marker" aria-hidden="true">03</div>
         <div class="panel">
@@ -717,8 +714,6 @@
           <div id="galleryGrid" class="grid-3"></div>
         </div>
       </section>
-
-      <!-- NODO FINAL: EQUIPO, APORTES DE JACKELINE Y DIEGO, Y CIERRE -->
       <section id="equipo" class="stage-node" aria-labelledby="title-equipo">
         <div class="stage-marker" aria-hidden="true">✓</div>
         <div class="panel">
@@ -749,7 +744,7 @@
             </div>
 
             <div class="slot-box">
-              <span class="status-pill alert">APORTE DE DIEGO · GALERIA Y/O CORRECCIONES</span>
+              <span class="status-pill alert">APORTE DE DIEGO · GALERIA Y CORRECCIONES</span>
               <h3 style="margin-top:0.5rem; margin-bottom:0.25rem;">Materiales y Ajustes — Diego Alexander Pérez Cardona</h3>
               <label for="diegoNotes" style="font-size:0.85rem; color:var(--text-secondary);">
                 Registra aquí los materiales de galería o errores reportados y corregidos por Diego:
@@ -844,7 +839,6 @@
         }
       ];
 
-      // SVG fallback data URIs so every card renders cleanly even outside local folder context
       function makeFallbackSvg(label, title, accent) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
           <rect width="800" height="500" fill="#070d1a"/>
@@ -865,7 +859,6 @@
         final: makeFallbackSvg("FINAL", "¡Recorrido Completado!", "#10b981")
       };
 
-      // High Contrast Reactive Toggle
       const toggleButtons = [
         document.getElementById("contrastToggle"),
         document.getElementById("contrastToggleCard")
@@ -905,7 +898,6 @@
         });
       });
 
-      // Waypoint smooth jump highlight
       document.querySelectorAll(".waypoint-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".waypoint-btn").forEach((b) => b.classList.remove("active"));
@@ -918,7 +910,6 @@
         });
       });
 
-      // Gallery Rendering & Local Folder Extension Probing (.png, .jpg, .jpeg)
       const galleryGrid = document.getElementById("galleryGrid");
       const lightbox = document.getElementById("lightboxModal");
       const lightboxTitle = document.getElementById("lightboxTitle");
