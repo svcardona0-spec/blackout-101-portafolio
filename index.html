@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACKOUT 101 | Portafolio Interactivo — UNAD Diseño Interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #060b14;
+      --bg-secondary: #0b132b;
+      --bg-card: rgba(13, 23, 46, 0.88);
+      --bg-elevated: rgba(19, 34, 66, 0.94);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-amber: #f59e0b;
+      --accent-gold: #fde047;
+      --accent-emerald: #10b981;
+      --accent-crimson: #ef4444;
+      --accent-cyan: #38bdf8;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(245, 158, 11, 0.55);
+      --trail-color: rgba(245, 158, 11, 0.42);
+      --focus-ring: #fde047;
+      --shadow-glow: 0 12px 32px rgba(2, 6, 23, 0.65);
+    }
+
+    html.high-contrast {
+      --bg-primary: #000000;
+      --bg-secondary: #050811;
+      --bg-card: #090d16;
+      --bg-elevated: #0f1626;
+      --text-primary: #ffffff;
+      --text-secondary: #fef08a;
+      --text-muted: #e2e8f0;
+      --accent-amber: #fde047;
+      --accent-gold: #ffffff;
+      --accent-emerald: #34d399;
+      --accent-crimson: #ff6b6b;
+      --accent-cyan: #7dd3fc;
+      --border-subtle: #ffffff;
+      --border-strong: #fde047;
+      --trail-color: #fde047;
+      --focus-ring: #ffffff;
+      --shadow-glow: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 50% 6%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 20% 42%, rgba(245, 158, 11, 0.11), transparent 34%),
+        radial-gradient(circle at 80% 72%, rgba(16, 185, 129, 0.10), transparent 36%),
+        var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    html.high-contrast body {
+      background: #000000;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent-gold);
+      color: #000000;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+      z-index: 2000;
+      border-radius: 0 0 8px 0;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Chakra Petch', sans-serif;
+      letter-spacing: 0.02em;
+      margin-top: 0;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Top Header & Controls */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 11, 20, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    html.high-contrast .topbar {
+      backdrop-filter: none;
+      background: #000000;
+      border-bottom: 2px solid #ffffff;
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .brand-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--accent-amber);
+      color: var(--accent-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--border-strong);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-amber);
+    }
+
+    .btn-primary {
+      background: var(--accent-amber);
+      color: #090d16;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent-emerald);
+      color: #a7f3d0;
+    }
+
+    .btn-contrast[aria-pressed="true"] {
+      background: var(--accent-gold);
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Adventure Map Vertical Trail */
+    .map-container {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4.5rem;
+    }
+
+    .map-trail {
+      position: relative;
+    }
+
+    .map-trail::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 28px;
+      bottom: 28px;
+      width: 3px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--trail-color) 0,
+        var(--trail-color) 10px,
+        transparent 10px,
+        transparent 18px
+      );
+      pointer-events: none;
+    }
+
+    @media (min-width: 820px) {
+      .map-trail::before {
+        left: 34px;
+      }
+    }
+
+    .stage-node {
+      position: relative;
+      padding-left: 4.1rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 820px) {
+      .stage-node {
+        padding-left: 5.5rem;
+      }
+    }
+
+    .stage-marker {
+      position: absolute;
+      left: 4px;
+      top: 0.35rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 2.5px solid var(--accent-amber);
+      color: var(--accent-gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    @media (min-width: 820px) {
+      .stage-marker {
+        left: 12px;
+        width: 46px;
+        height: 46px;
+        font-size: 1rem;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    html.high-contrast .panel {
+      border-width: 2px;
+    }
+
+    .hero-panel {
+      border-color: var(--border-strong);
+      background:
+        linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.08)),
+        var(--bg-card);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-gold);
+      background: rgba(2, 6, 23, 0.55);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.08;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .hero-title span {
+      color: var(--accent-gold);
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 72ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Adventure Waypoint Selector */
+    .waypoint-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .waypoint-btn {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(2, 6, 23, 0.5);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .waypoint-btn small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-amber);
+    }
+
+    .waypoint-btn strong {
+      display: block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .waypoint-btn:hover,
+    .waypoint-btn.active {
+      border-color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1.25px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #04070e;
+      display: block;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent-emerald);
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .status-pill.alert {
+      border-color: var(--accent-crimson);
+      color: var(--accent-crimson);
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    /* Filter & Interactive Slots */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .slot-box {
+      border: 1.5px dashed var(--accent-amber);
+      border-radius: 10px;
+      padding: 0.95rem;
+      background: rgba(2, 6, 23, 0.45);
+    }
+
+    .slot-box textarea {
+      width: 100%;
+      min-height: 78px;
+      margin-top: 0.5rem;
+      padding: 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .live-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      margin-top: 0.5rem;
+      min-height: 1.2em;
+    }
+
+    /* Lightbox Modal */
+    dialog.lightbox {
+      max-width: min(820px, 94vw);
+      width: 100%;
+      border: 2px solid var(--accent-gold);
+      border-radius: 14px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: 1.25rem;
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    .lightbox img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #000000;
+      margin-bottom: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 3rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-badge">213030 · TAREA 4</span>
+        <span class="font-display">BLACKOUT 101</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#descripcion">Videojuego</a>
+        <a href="#galeria">Galería</a>
+        <a href="#equipo">Equipo</a>
+      </nav>
+
+      <button
+        type="button"
+        id="contrastToggle"
+        class="btn btn-contrast"
+        aria-pressed="false"
+      >
+        ◐ Alto Contraste: OFF
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="map-container">
+    <div class="map-trail">
+      <!-- NODO 01: INICIO Y MAPA DE RUTA -->
+      <section id="inicio" class="stage-node" aria-labelledby="title-inicio">
+        <div class="stage-marker" aria-hidden="true">01</div>
+        <div class="panel hero-panel">
+          <div class="tag-row">
+            <span class="tag">UNAD · INGENIERÍA MULTIMEDIA</span>
+            <span class="tag">DISEÑO INTERACTIVO (213030)</span>
+            <span class="tag">ENTREGA INDIVIDUAL AUTORIZADA</span>
+          </div>
+          <h1 id="title-inicio" class="hero-title">
+            BLACKOUT <span>101</span> — Portafolio Interactivo
+          </h1>
+          <p class="hero-sub">
+            Videojuego 2D de exploración y resolución de acertijos ambientado en un campus universitario
+            durante un apagón general. Reúne la demo jugable mejorada, el recorrido por las tres salas,
+            la bitácora de usabilidad, el video de presentación en inglés y los aportes del equipo.
+          </p>
+
+          <div class="actions-row">
+            <a
+              class="btn btn-primary"
+              href="https://layout-pixel-guide.lovable.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ▶ Jugar Demo en Lovable
+            </a>
+            <a
+              class="btn btn-emerald"
+              href="https://youtu.be/oPefgVk3N_k"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🎬 Video Presentación (EN)
+            </a>
+            <button
+              type="button"
+              id="contrastToggleCard"
+              class="btn btn-contrast"
+              aria-pressed="false"
+            >
+              ◐ Modo Alto Contraste
+            </button>
+          </div>
+
+          <div id="contrastStatus" class="live-status" role="status" aria-live="polite">
+            Modo de contraste estándar activo.
+          </div>
+
+          <div class="waypoint-bar" aria-label="Ruta del recorrido del juego">
+            <button type="button" class="waypoint-btn active" data-target="inicio">
+              <small>NODO 01 · ACCESO</small>
+              <strong>Registro Bloque A</strong>
+            </button>
+            <button type="button" class="waypoint-btn" data-target="descripcion">
+              <small>NODO 02 · SALAS 1–3</small>
+              <strong>Mecánicas y UX</strong>
+            </button>
+            <button type="button" class="waypoint-btn" data-target="galeria">
+              <small>NODO 03 · EVIDENCIAS</small>
+              <strong>Galería del Juego</strong>
+            </button>
+            <button type="button" class="waypoint-btn" data-target="equipo">
+              <small>NODO FINAL · CRÉDITOS</small>
+              <strong>Equipo y Aportes</strong>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NODO 02: DESCRIPCIÓN DEL VIDEOJUEGO Y MEJORAS -->
+      <section id="descripcion" class="stage-node" aria-labelledby="title-descripcion">
+        <div class="stage-marker" aria-hidden="true">02</div>
+        <div class="panel">
+          <div class="tag-row">
+            <span class="tag">NARRATIVA · MECÁNICAS · PÚBLICO OBJETIVO</span>
+          </div>
+          <h2 id="title-descripcion">Descripción del Videojuego y Mejoras (Tarea 3)</h2>
+          <p class="hero-sub">
+            Tras una falla eléctrica en el edificio universitario, el jugador administra una linterna de
+            energía limitada, explora salas en penumbra, resuelve acertijos con llaves, tarjetas,
+            interruptores y bloques desplazables, y completa el circuito hasta habilitar la salida.
+            Dirigido a estudiantes, jugadores casuales y público interesado en puzles de exploración y UX.
+          </p>
+
+          <div class="grid-3">
+            <article class="card">
+              <div>
+                <span class="status-pill">SALA 01 · AULA</span>
+                <h3 style="margin-top:0.5rem;">Aula de Clases</h3>
+                <p style="color:var(--text-secondary); margin:0;">
+                  Introducción a controles (WASD / Flechas para moverse, Mouse para orientar la linterna,
+                  E / Clic para interactuar), exploración entre pupitres y búsqueda de la llave inicial.
+                </p>
+              </div>
+              <small class="font-mono" style="color:var(--text-muted);">
+                Estado: Validado · HUD y linterna activos
+              </small>
+            </article>
+
+            <article class="card">
+              <div>
+                <span class="status-pill">SALA 02 · PASILLO</span>
+                <h3 style="margin-top:0.5rem;">Pasillo de Infraestructura</h3>
+                <p style="color:var(--text-secondary); margin:0;">
+                  Recorrido con mayor penumbra, despeje de obstáculos, activación de breakers y obtención
+                  de tarjeta/llave necesaria para avanzar hacia el laboratorio.
+                </p>
+              </div>
+              <small class="font-mono" style="color:var(--text-muted);">
+                Estado: Validado · Colisiones y pistas pulidas
+              </small>
+            </article>
+
+            <article class="card">
+              <div>
+                <span class="status-pill">SALA 03 · LABORATORIO</span>
+                <h3 style="margin-top:0.5rem;">Laboratorio de Investigación</h3>
+                <p style="color:var(--text-secondary); margin:0;">
+                  Desplazamiento del bloque gris en eje restringido para liberar la consola, gestión de
+                  breakers/lectores y cierre del bucle de victoria al restablecer la energía.
+                </p>
+              </div>
+              <small class="font-mono" style="color:var(--text-muted);">
+                Estado: Completado · Cierre de recorrido verificado
+              </small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- NODO 03: GALERÍA DE CAPTURAS -->
+      <section id="galeria" class="stage-node" aria-labelledby="title-galeria">
+        <div class="stage-marker" aria-hidden="true">03</div>
+        <div class="panel">
+          <div class="tag-row">
+            <span class="tag">CARPETA LOCAL: portafolio/</span>
+            <span class="tag">CAPTURAS REALES DE BLACKOUT 101</span>
+          </div>
+          <h2 id="title-galeria">Galería de Capturas del Videojuego</h2>
+          <p class="hero-sub">
+            Visualización de pantallas clave del juego. Al abrir el archivo desde tu carpeta
+            <code>portafolio/</code>, carga automáticamente <code>inicio</code>, <code>intro</code>,
+            <code>sala1</code>, <code>sala2</code>, <code>sala3</code> y <code>final</code> (en
+            <code>.png</code>, <code>.jpg</code> o <code>.jpeg</code>), con respaldo visual garantizado.
+          </p>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar capturas por categoría">
+            <button type="button" class="filter-btn active" data-filter="all">Todas (6)</button>
+            <button type="button" class="filter-btn" data-filter="menu">Menú e Intro</button>
+            <button type="button" class="filter-btn" data-filter="salas">Salas 1–3</button>
+            <button type="button" class="filter-btn" data-filter="cierre">Cierre</button>
+          </div>
+
+          <div id="galleryGrid" class="grid-3"></div>
+        </div>
+      </section>
+
+      <!-- NODO FINAL: EQUIPO, APORTES DE JACKELINE Y DIEGO, Y CIERRE -->
+      <section id="equipo" class="stage-node" aria-labelledby="title-equipo">
+        <div class="stage-marker" aria-hidden="true">✓</div>
+        <div class="panel">
+          <div class="tag-row">
+            <span class="tag">EQUIPO UNAD · CÓDIGO 213030</span>
+            <span class="tag">TUTOR: ANDRWIS GIOVANNI DE LOS RÍOS LENTINO</span>
+          </div>
+          <h2 id="title-equipo">Equipo de Desarrollo y Espacios de Integración</h2>
+          <p class="hero-sub">
+            Entrega elaborada de manera individual con autorización previa por
+            <strong>Sandra Viviana Cardona Cardona</strong>, reconociendo el trabajo del equipo en el
+            curso: <strong>Ana Liceth Moreno Trujillo</strong>, <strong>Jackeline Sanchez Tapias</strong>,
+            <strong>Sandra Viviana Cardona Cardona</strong>, <strong>Gustavo Adolfo Medina Pérez</strong> y
+            <strong>Diego Alexander Pérez Cardona</strong>.
+          </p>
+
+          <div class="grid-2" style="margin-bottom:1.15rem;">
+            <div class="slot-box">
+              <span class="status-pill">APORTE DE JACKELINE · TEXTOS</span>
+              <h3 style="margin-top:0.5rem; margin-bottom:0.25rem;">Textos y Redacción — Jackeline Sanchez Tapias</h3>
+              <label for="jackelineNotes" style="font-size:0.85rem; color:var(--text-secondary);">
+                Pega o edita aquí los textos entregados por Jackeline (se guardan en tu navegador):
+              </label>
+              <textarea
+                id="jackelineNotes"
+                placeholder="Escribe o pega aquí los textos revisados por Jackeline para la descripción, narrativa o conclusiones..."
+              ></textarea>
+            </div>
+
+            <div class="slot-box">
+              <span class="status-pill alert">APORTE DE DIEGO · GALERÍA Y CORRECCIONES</span>
+              <h3 style="margin-top:0.5rem; margin-bottom:0.25rem;">Materiales y Ajustes — Diego Alexander Pérez Cardona</h3>
+              <label for="diegoNotes" style="font-size:0.85rem; color:var(--text-secondary);">
+                Registra aquí los materiales de galería o errores reportados y corregidos por Diego:
+              </label>
+              <textarea
+                id="diegoNotes"
+                placeholder="Registra aquí las observaciones, capturas adicionales o correcciones reportadas por Diego..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" id="saveContributionsBtn" class="btn btn-primary">
+              Guardar Aportes Localmente
+            </button>
+            <span id="saveStatus" class="live-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    BLACKOUT 101 · Portafolio Interactivo — Universidad Nacional Abierta y a Distancia (UNAD) ·
+    <a href="https://layout-pixel-guide.lovable.app/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-gold);">
+      Demo Jugable
+    </a>
+  </footer>
+
+  <dialog id="lightboxModal" class="lightbox" aria-labelledby="lightboxTitle">
+    <h3 id="lightboxTitle"></h3>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxDesc" style="color:var(--text-secondary); margin-top:0;"></p>
+    <div class="actions-row" style="justify-content:flex-end;">
+      <button type="button" id="closeLightboxBtn" class="btn btn-primary">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const CONTRAST_KEY = "blackout101_high_contrast";
+      const NOTES_KEY = "blackout101_team_notes_v1";
+
+      const items = [
+        {
+          id: "inicio",
+          baseName: "inicio",
+          category: "menu",
+          badge: "MENÚ PRINCIPAL",
+          title: "Pantalla de Inicio — BLACKOUT 101",
+          desc: "Menú inicial con identidad de apagón, aviso de batería limitada y accesos a iniciar recorrido, configuración y accesibilidad."
+        },
+        {
+          id: "intro",
+          baseName: "intro",
+          category: "menu",
+          badge: "REGISTRO DE INCIDENCIA",
+          title: "Introducción Narrativa — Bloque A",
+          desc: "Contexto inicial del apagón en el campus universitario, energía limitada de linterna y objetivo de restablecer la salida."
+        },
+        {
+          id: "sala1",
+          baseName: "sala1",
+          category: "salas",
+          badge: "SALA 1 · AULA",
+          title: "Sala 1 — Aula de Clases",
+          desc: "HUD superior con porcentaje de batería, objetivo activo, controles en pantalla y exploración del aula en penumbra."
+        },
+        {
+          id: "sala2",
+          baseName: "sala2",
+          category: "salas",
+          badge: "SALA 2 · PASILLO",
+          title: "Sala 2 — Pasillo de Infraestructura",
+          desc: "Haz de luz de linterna sobre el pasillo, seguimiento del inventario y avance hacia la activación de breakers."
+        },
+        {
+          id: "sala3",
+          baseName: "sala3",
+          category: "salas",
+          badge: "SALA 3 · LABORATORIO",
+          title: "Sala 3 — Laboratorio de Investigación",
+          desc: "Escenario del laboratorio con consolas, paneles y mecánica de desplazamiento del bloque gris para liberar la consola."
+        },
+        {
+          id: "final",
+          baseName: "final",
+          category: "cierre",
+          badge: "RECORRIDO COMPLETADO",
+          title: "Pantalla Final — Energía Restablecida",
+          desc: "Confirmación de recorrido completado con registro de tiempo y batería restante, y opciones para jugar de nuevo o volver al menú."
+        }
+      ];
+
+      // SVG fallback data URIs so every card renders cleanly even outside local folder context
+      function makeFallbackSvg(label, title, accent) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#070d1a"/>
+          <rect x="24" y="24" width="752" height="452" rx="14" fill="#0d172e" stroke="${accent}" stroke-width="3"/>
+          <text x="56" y="82" fill="${accent}" font-family="monospace" font-size="22" font-weight="bold">${label}</text>
+          <text x="56" y="235" fill="#f8fafc" font-family="sans-serif" font-size="38" font-weight="bold">${title}</text>
+          <text x="56" y="285" fill="#94a3b8" font-family="monospace" font-size="18">Coloca ${label.toLowerCase().replace(/[^a-z0-9]/g, "")}.png/.jpg en portafolio/</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const fallbackMap = {
+        inicio: makeFallbackSvg("INICIO", "BLACKOUT 101 — Menú", "#f59e0b"),
+        intro: makeFallbackSvg("INTRO", "Registro Bloque A", "#10b981"),
+        sala1: makeFallbackSvg("SALA 1", "Aula de Clases", "#38bdf8"),
+        sala2: makeFallbackSvg("SALA 2", "Pasillo de Infraestructura", "#f59e0b"),
+        sala3: makeFallbackSvg("SALA 3", "Laboratorio de Investigación", "#38bdf8"),
+        final: makeFallbackSvg("FINAL", "¡Recorrido Completado!", "#10b981")
+      };
+
+      // High Contrast Reactive Toggle
+      const toggleButtons = [
+        document.getElementById("contrastToggle"),
+        document.getElementById("contrastToggleCard")
+      ].filter(Boolean);
+      const contrastStatus = document.getElementById("contrastStatus");
+
+      function applyContrast(enabled) {
+        document.documentElement.classList.toggle("high-contrast", enabled);
+        toggleButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(enabled));
+          btn.textContent = enabled
+            ? "◐ Alto Contraste: ON"
+            : btn.id === "contrastToggleCard"
+              ? "◐ Modo Alto Contraste"
+              : "◐ Alto Contraste: OFF";
+        });
+        if (contrastStatus) {
+          contrastStatus.textContent = enabled
+            ? "Modo de alto contraste activado (máximo contraste y bordes reforzados)."
+            : "Modo de contraste estándar activo.";
+        }
+        try {
+          localStorage.setItem(CONTRAST_KEY, enabled ? "1" : "0");
+        } catch (_) {}
+      }
+
+      let initialContrast = false;
+      try {
+        initialContrast = localStorage.getItem(CONTRAST_KEY) === "1";
+      } catch (_) {}
+      applyContrast(initialContrast);
+
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = !document.documentElement.classList.contains("high-contrast");
+          applyContrast(next);
+        });
+      });
+
+      // Waypoint smooth jump highlight
+      document.querySelectorAll(".waypoint-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".waypoint-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const targetId = btn.getAttribute("data-target");
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Gallery Rendering & Local Folder Extension Probing (.png, .jpg, .jpeg)
+      const galleryGrid = document.getElementById("galleryGrid");
+      const lightbox = document.getElementById("lightboxModal");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxDesc = document.getElementById("lightboxDesc");
+      const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+
+      function loadLocalOrFallback(imgEl, baseName) {
+        const candidates = [
+          `./${baseName}.png`,
+          `./${baseName}.jpg`,
+          `./${baseName}.jpeg`,
+          `portafolio/${baseName}.png`,
+          `portafolio/${baseName}.jpg`,
+          `portafolio/${baseName}.jpeg`
+        ];
+        let idx = 0;
+
+        function tryNext() {
+          if (idx < candidates.length) {
+            const candidate = candidates[idx++];
+            imgEl.src = candidate;
+          } else {
+            imgEl.onerror = null;
+            imgEl.src = fallbackMap[baseName] || makeFallbackSvg(baseName, baseName, "#f59e0b");
+          }
+        }
+
+        imgEl.onerror = tryNext;
+        tryNext();
+      }
+
+      function renderGallery(filter) {
+        galleryGrid.innerHTML = "";
+        const filtered = filter === "all" ? items : items.filter((i) => i.category === filter);
+
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const img = document.createElement("img");
+          img.className = "gallery-thumb";
+          img.alt = item.title;
+          loadLocalOrFallback(img, item.baseName);
+
+          const body = document.createElement("div");
+          body.innerHTML = `
+            <span class="status-pill">${item.badge}</span>
+            <h3 style="margin-top:0.5rem; margin-bottom:0.35rem;">${item.title}</h3>
+            <p style="color:var(--text-secondary); margin:0; font-size:0.92rem;">${item.desc}</p>
+          `;
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "btn";
+          openBtn.textContent = "Ampliar captura";
+          openBtn.addEventListener("click", () => {
+            lightboxTitle.textContent = item.title;
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = item.title;
+            lightboxDesc.textContent = item.desc;
+            if (typeof lightbox.showModal === "function") {
+              lightbox.showModal();
+            }
+          });
+
+          card.appendChild(img);
+          card.appendChild(body);
+          card.appendChild(openBtn);
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderGallery(btn.getAttribute("data-filter"));
+        });
+      });
+
+      closeLightboxBtn.addEventListener("click", () => {
+        if (typeof lightbox.close === "function") {
+          lightbox.close();
+        }
+      });
+
+      renderGallery("all");
+
+      // Jackeline & Diego Notes Persistence
+      const jackelineInput = document.getElementById("jackelineNotes");
+      const diegoInput = document.getElementById("diegoNotes");
+      const saveBtn = document.getElementById("saveContributionsBtn");
+      const saveStatus = document.getElementById("saveStatus");
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}");
+        if (saved.jackeline) jackelineInput.value = saved.jackeline;
+        if (saved.diego) diegoInput.value = saved.diego;
+      } catch (_) {}
+
+      saveBtn.addEventListener("click", () => {
+        try {
+          localStorage.setItem(
+            NOTES_KEY,
+            JSON.stringify({
+              jackeline: jackelineInput.value,
+              diego: diegoInput.value
+            })
+          );
+          saveStatus.textContent = "Aportes de Jackeline y Diego guardados en el navegador.";
+        } catch (_) {
+          saveStatus.textContent = "No fue posible guardar en almacenamiento local.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
